@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Vocabulary - English | Arabic | Malay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #e94560, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e94560;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input::placeholder {
+            color: #888;
+        }
+
+        .search-box input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(90deg, #e94560, #c73e54);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        th:first-child {
+            width: 60px;
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(233, 69, 96, 0.1);
+            transform: scale(1.01);
+        }
+
+        td {
+            padding: 18px 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        td:hover {
+            color: #feca57;
+        }
+
+        .number {
+            text-align: center;
+            font-weight: bold;
+            color: #e94560;
+            font-size: 1.1rem;
+        }
+
+        .word-cell {
+            position: relative;
+            font-size: 1.15rem;
+        }
+
+        .word-cell::after {
+            content: '🔊';
+            position: absolute;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        tr:hover .word-cell::after {
+            opacity: 0.6;
+        }
+
+        .arabic {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            direction: rtl;
+            text-align: right;
+            font-size: 1.3rem;
+        }
+
+        .malay {
+            font-style: italic;
+        }
+
+        .speaking {
+            animation: pulse 0.5s ease;
+            color: #feca57 !important;
+            text-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #e94560, #c73e54);
+            color: white;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #e94560;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #feca57);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+
+            .arabic {
+                font-size: 1.1rem;
+            }
+
+            .word-cell::after {
+                display: none;
+            }
+        }
+
+        .highlight {
+            background: rgba(254, 202, 87, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Restaurant Vocabulary</h1>
+        <p class="subtitle">Click any word to hear pronunciation • English | Arabic | Malay</p>
+
+        <div class="controls">
+            <button class="btn" onclick="speakAll()">🔊 Speak All</button>
+            <button class="btn secondary" onclick="stopSpeaking()">⏹️ Stop</button>
+            <button class="btn secondary" onclick="shuffleWords()">🔀 Shuffle</button>
+            <button class="btn secondary" onclick="resetOrder()">↺ Reset</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search words..." onkeyup="searchWords()">
+        </div>
+
+        <div class="table-container">
+            <table id="vocabTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>English</th>
+                        <th>العربية (Arabic)</th>
+                        <th>Bahasa Melayu (Malay)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Restaurant vocabulary data - 100 essential words
+        const vocabulary = [
+            { en: "Hello", ar: "مرحبا", ms: "Hai / Helo" },
+            { en: "Welcome", ar: "أهلا وسهلا", ms: "Selamat datang" },
+            { en: "Please", ar: "من فضلك", ms: "Tolong / Sila" },
+            { en: "Thank you", ar: "شكراً", ms: "Terima kasih" },
+            { en: "Sorry", ar: "آسف", ms: "Maaf" },
+            { en: "Excuse me", ar: "لو سمحت", ms: "Permisi / Maafkan saya" },
+            { en: "Good morning", ar: "صباح الخير", ms: "Selamat pagi" },
+            { en: "Good evening", ar: "مساء الخير", ms: "Selamat petang" },
+            { en: "Goodbye", ar: "مع السلامة", ms: "Selamat tinggal" },
+            { en: "Yes", ar: "نعم", ms: "Ya" },
+            { en: "No", ar: "لا", ms: "Tidak" },
+            { en: "Menu", ar: "قائمة الطعام", ms: "Menu" },
+            { en: "Table", ar: "طاولة", ms: "Meja" },
+            { en: "Chair", ar: "كرسي", ms: "Kerusi" },
+            { en: "Water", ar: "ماء", ms: "Air" },
+            { en: "Food", ar: "طعام", ms: "Makanan" },
+            { en: "Drink", ar: "مشروب", ms: "Minuman" },
+            { en: "Order", ar: "طلب", ms: "Pesanan" },
+            { en: "Bill", ar: "الحساب", ms: "Bil" },
+            { en: "Cash", ar: "نقد", ms: "Tunai" },
+            { en: "Credit card", ar: "بطاقة ائتمان", ms: "Kad kredit" },
+            { en: "Tip", ar: "بقشيش", ms: "Tip / Derma" },
+            { en: "Waiter", ar: "نادل", ms: "Pelayan lelaki" },
+            { en: "Waitress", ar: "نادلة", ms: "Pelayan perempuan" },
+            { en: "Chef", ar: "طاهٍ", ms: "Tukang masak / Chef" },
+            { en: "Manager", ar: "مدير", ms: "Pengurus" },
+            { en: "Customer", ar: "عميل", ms: "Pelanggan" },
+            { en: "Guest", ar: "ضيف", ms: "Tetamu" },
+            { en: "Reservation", ar: "حجز", ms: "Tempahan" },
+            { en: "Kitchen", ar: "مطبخ", ms: "Dapur" },
+            { en: "Bathroom", ar: "حمام", ms: "Tandas" },
+            { en: "Entrance", ar: "مدخل", ms: "Pintu masuk" },
+            { en: "Exit", ar: "مخرج", ms: "Pintu keluar" },
+            { en: "Plate", ar: "طبق", ms: "Pinggan" },
+            { en: "Bowl", ar: "وعاء", ms: "Mangkuk" },
+            { en: "Cup", ar: "كوب", ms: "Cawan" },
+            { en: "Glass", ar: "كأس", ms: "Gelas" },
+            { en: "Fork", ar: "شوكة", ms: "Garpu" },
+            { en: "Spoon", ar: "ملعقة", ms: "Sudu" },
+            { en: "Knife", ar: "سكين", ms: "Pisau" },
+            { en: "Napkin", ar: "مناديل", ms: "Serbet" },
+            { en: "Salt", ar: "ملح", ms: "Garam" },
+            { en: "Pepper", ar: "فلفل", ms: "Lada" },
+            { en: "Sugar", ar: "سكر", ms: "Gula" },
+            { en: "Hot", ar: "ساخن", ms: "Panas" },
+            { en: "Cold", ar: "بارد", ms: "Sejuk / Dingin" },
+            { en: "Fresh", ar: "طازج", ms: "Segar" },
+            { en: "Delicious", ar: "لذيذ", ms: "Sedap / Lazat" },
+            { en: "Spicy", ar: "حار", ms: "Pedas" },
+            { en: "Sweet", ar: "حلو", ms: "Manis" },
+            { en: "Sour", ar: "حامض", ms: "Masam" },
+            { en: "Bitter", ar: "مر", ms: "Pahit" },
+            { en: "Vegetarian", ar: "نباتي", ms: "Vegetarian" },
+            { en: "Vegan", ar: "نباتي صرف", ms: "Vegan" },
+            { en: "Meat", ar: "لحم", ms: "Daging" },
+            { en: "Chicken", ar: "دجاج", ms: "Ayam" },
+            { en: "Beef", ar: "لحم بقري", ms: "Daging lembu" },
+            { en: "Fish", ar: "سمك", ms: "Ikan" },
+            { en: "Rice", ar: "أرز", ms: "Nasi" },
+            { en: "Bread", ar: "خبز", ms: "Roti" },
+            { en: "Salad", ar: "سلطة", ms: "Salad" },
+            { en: "Soup", ar: "شوربة", ms: "Sup" },
+            { en: "Dessert", ar: "حلوى", ms: "Pencuci mulut" },
+            { en: "Coffee", ar: "قهوة", ms: "Kopi" },
+            { en: "Tea", ar: "شاي", ms: "Teh" },
+            { en: "Milk", ar: "حليب", ms: "Susu" },
+            { en: "Juice", ar: "عصير", ms: "Jus" },
+            { en: "Beer", ar: "بيرة", ms: "Bir" },
+            { en: "Wine", ar: "نبيذ", ms: "Wain" },
+            { en: "Appetizer", ar: "مقبلات", ms: "Hidangan pembuka" },
+            { en: "Main course", ar: "الطبق الرئيسي", ms: "Hidangan utama" },
+            { en: "Breakfast", ar: "فطور", ms: "Sarapan" },
+            { en: "Lunch", ar: "غداء", ms: "Makan tengah hari" },
+            { en: "Dinner", ar: "عشاء", ms: "Makan malam" },
+            { en: "Special", ar: "خاص", ms: "Special" },
+            { en: "Recommendation", ar: "توصية", ms: "Cadangan" },
+            { en: "Allergic", ar: "حساسية", ms: "Alergi" },
+            { en: "Gluten", ar: "غلوتين", ms: "Gluten" },
+            { en: "Dairy", ar: "ألبان", ms: "Tenusu" },
+            { en: "Nuts", ar: "مكسرات", ms: "Kacang" },
+            { en: "Seafood", ar: "مأكولات بحرية", ms: "Makanan laut" },
+            { en: "Grilled", ar: "مشوي", ms: "Bakar / Panggang" },
+            { en: "Fried", ar: "مقلي", ms: "Goreng" },
+            { en: "Boiled", ar: "مسلوق", ms: "Rebus" },
+            { en: "Steamed", ar: "مطهو على البخار", ms: "Kukus" },
+            { en: "Baked", ar: "مخبوز", ms: "Bakar (dalam oven)" },
+            { en: "Raw", ar: "نيء", ms: "Mentah" },
+            { en: "Rare", ar: "نادر", ms: "Tidak masak sepenuhnya" },
+            { en: "Medium", ar: "متوسط", ms: "Sederhana masak" },
+            { en: "Well done", ar: "مستوي جيداً", ms: "Masak sepenuhnya" },
+            { en: "Check", ar: "فاتورة", ms: "Bil / Cek" },
+            { en: "Receipt", ar: "إيصال", ms: "Resit" },
+            { en: "Change", ar: "باقي", ms: "Baki / Duit semula" },
+            { en: "To go", ar: "للأخذ", ms: "Bungkus / Take away" },
+            { en: "Delivery", ar: "توصيل", ms: "Penghantaran" },
+            { en: "Takeaway", ar: "طلب خارجي", ms: "Bungkus" },
+            { en: "Wait", ar: "انتظر", ms: "Tunggu" },
+            { en: "Ready", ar: "جاهز", ms: "Sedia / Siap" },
+            { en: "Clean", ar: "نظيف", ms: "Bersih" },
+            { en: "Dirty", ar: "متسخ", ms: "Kotor" },
+            { en: "Empty", ar: "فارغ", ms: "Kosong" },
+            { en: "Full", ar: "ممتلئ", ms: "Penuh" },
+            { en: "Open", ar: "مفتوح", ms: "Buka" },
+            { en: "Closed", ar: "مغلق", ms: "Tutup" },
+            { en: "Busy", ar: "مشغول", ms: "Sibuk" },
+            { en: "Quiet", ar: "هادئ", ms: "Senyap / Sunyi" }
+        ];
+
+        let currentVocab = [...vocabulary];
+        let isSpeaking = false;
+        let speechQueue = [];
+        let currentUtterance = null;
+
+        // Initialize table
+        function renderTable(data = currentVocab) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            data.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="number">${index + 1}</td>
+                    <td class="word-cell" onclick="speakWord('${item.en}', 'en-US', this)">${item.en}</td>
+                    <td class="word-cell arabic" onclick="speakWord('${item.ar}', 'ar-SA', this)">${item.ar}</td>
+                    <td class="word-cell malay" onclick="speakWord('${item.ms}', 'ms-MY', this)">${item.ms}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Text to speech function
+        function speakWord(text, lang, element) {
+            if (!window.speechSynthesis) {
+                alert('Sorry, your browser does not support text-to-speech.');
+                return;
+            }
+
+            // Stop any current speech
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+
+            // Visual feedback
+            if (element) {
+                element.classList.add('speaking');
+                utterance.onend = () => {
+                    element.classList.remove('speaking');
+                };
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Speak all words sequentially
+        async function speakAll() {
+            if (isSpeaking) return;
+            isSpeaking = true;
+
+            const progressFill = document.getElementById('progressFill');
+            const rows = document.querySelectorAll('#tableBody tr');
+
+            for (let i = 0; i < currentVocab.length && isSpeaking; i++) {
+                // Update progress
+                progressFill.style.width = ((i + 1) / currentVocab.length * 100) + '%';
+
+                // Highlight row
+                rows.forEach(r => r.classList.remove('highlight'));
+                rows[i].classList.add('highlight');
+                rows[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Speak English
+                await speakAndWait(currentVocab[i].en, 'en-US');
+                await delay(500);
+
+                // Speak Arabic
+                await speakAndWait(currentVocab[i].ar, 'ar-SA');
+                await delay(500);
+
+                // Speak Malay
+                await speakAndWait(currentVocab[i].ms, 'ms-MY');
+                await delay(1000);
+            }
+
+            progressFill.style.width = '0%';
+            rows.forEach(r => r.classList.remove('highlight'));
+            isSpeaking = false;
+        }
+
+        function speakAndWait(text, lang) {
+            return new Promise((resolve) => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                utterance.rate = 0.8;
+                utterance.onend = resolve;
+                utterance.onerror = resolve;
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function stopSpeaking() {
+            isSpeaking = false;
+            window.speechSynthesis.cancel();
+            document.getElementById('progressFill').style.width = '0%';
+            document.querySelectorAll('#tableBody tr').forEach(r => r.classList.remove('highlight'));
+        }
+
+        function shuffleWords() {
+            currentVocab = [...vocabulary].sort(() => Math.random() - 0.5);
+            renderTable();
+        }
+
+        function resetOrder() {
+            currentVocab = [...vocabulary];
+            document.getElementById('searchInput').value = '';
+            renderTable();
+        }
+
+        function searchWords() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = vocabulary.filter(item => 
+                item.en.toLowerCase().includes(searchTerm) ||
+                item.ar.includes(searchTerm) ||
+                item.ms.toLowerCase().includes(searchTerm)
+            );
+            currentVocab = filtered;
+            renderTable();
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            renderTable();
+        };
+    </script>
+</body>
+</html>
